@@ -35,7 +35,7 @@ public class fileService implements IFilesService {
     public fileService(fileRepository fileRepository, userRepository userRepository,FileMapper fileMapper) {
         this.fileRepository = fileRepository;
         this.userRepository = userRepository;
-        this.fileMapper = fileMapper
+        this.fileMapper = fileMapper;
 
 
     }

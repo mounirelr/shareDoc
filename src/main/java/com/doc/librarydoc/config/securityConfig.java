@@ -38,6 +38,8 @@ public class securityConfig {
         return new BCryptPasswordEncoder();
     }
 
+
+
     @Bean
     public AuthenticationManager authenticationManager(UserDetailsService userDetailsService)  {
         DaoAuthenticationProvider daoAuthenticationProvider = new DaoAuthenticationProvider();
