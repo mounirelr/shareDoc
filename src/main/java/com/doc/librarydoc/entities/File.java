@@ -1,5 +1,6 @@
 package com.doc.librarydoc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,6 +22,7 @@ public class File {
     private String filePath;
 
     @ManyToOne
+    @JsonIgnore
     private User user;
 
 

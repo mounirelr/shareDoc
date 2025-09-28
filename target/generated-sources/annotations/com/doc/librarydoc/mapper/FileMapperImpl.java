@@ -2,7 +2,6 @@ package com.doc.librarydoc.mapper;
 
 import com.doc.librarydoc.dto.FileResponseDto;
 import com.doc.librarydoc.entities.File;
-import com.doc.librarydoc.entities.User;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.processing.Generated;
@@ -10,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-09-16T17:20:35+0100",
+    date = "2025-09-27T21:06:22+0100",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 23.0.2 (Oracle Corporation)"
 )
 @Component
@@ -24,7 +23,8 @@ public class FileMapperImpl implements FileMapper {
 
         FileResponseDto fileResponseDto = new FileResponseDto();
 
-        fileResponseDto.setUserId( fileUserId( file ) );
+        fileResponseDto.setFullName( mapUserToFullName( file.getUser() ) );
+        fileResponseDto.setId( file.getId() );
         fileResponseDto.setFileName( file.getFileName() );
         fileResponseDto.setDescription( file.getDescription() );
         fileResponseDto.setFileType( file.getFileType() );
@@ -45,20 +45,5 @@ public class FileMapperImpl implements FileMapper {
         }
 
         return list;
-    }
-
-    private Long fileUserId(File file) {
-        if ( file == null ) {
-            return null;
-        }
-        User user = file.getUser();
-        if ( user == null ) {
-            return null;
-        }
-        Long id = user.getId();
-        if ( id == null ) {
-            return null;
-        }
-        return id;
     }
 }

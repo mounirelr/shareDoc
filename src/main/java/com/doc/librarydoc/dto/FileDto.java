@@ -13,6 +13,6 @@ public class FileDto {
 
     private String fileName;
     private String description;
-    private MultipartFile file;
+//    private MultipartFile file;
     private Long userId;
 }

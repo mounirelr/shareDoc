@@ -9,9 +9,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class FileResponseDto {
+    private Long id;
     private String fileName;
     private String description;
     private FileType fileType;
     private String filePath;
-    private Long userId;
+    private String fullName;
 }

@@ -11,4 +11,5 @@ public interface IUserService {
     User registerUser(RegisterUserDto registerUserDto);
     public String login(LoginDto loginDto);
     public UserDTO getUserById(Long id);
+    public User getConnectedUser();
 }

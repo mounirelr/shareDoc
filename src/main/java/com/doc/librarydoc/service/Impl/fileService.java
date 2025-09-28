@@ -9,6 +9,7 @@ import com.doc.librarydoc.mapper.FileMapper;
 import com.doc.librarydoc.repository.fileRepository;
 import com.doc.librarydoc.repository.userRepository;
 import com.doc.librarydoc.service.IFilesService;
+import com.doc.librarydoc.service.IUserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -18,6 +19,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,60 +31,89 @@ public class fileService implements IFilesService {
     private fileRepository fileRepository;
     private userRepository userRepository;
     private FileMapper fileMapper;
+    private IUserService userService;
 
 
 
-    public fileService(fileRepository fileRepository, userRepository userRepository,FileMapper fileMapper) {
+    public fileService(fileRepository fileRepository, userRepository userRepository,FileMapper fileMapper,IUserService userService) {
         this.fileRepository = fileRepository;
         this.userRepository = userRepository;
         this.fileMapper = fileMapper;
+        this.userService = userService;
 
 
     }
     @Override
-    public File addFIle(FileDto newFIle) {
-    try{
-        Path uploadPath = Paths.get(uploadDirectory).toAbsolutePath().normalize();
-        if (!Files.exists(uploadPath)) {
-            Files.createDirectories(uploadPath);
+    public File addFIle(FileDto newFile,MultipartFile uploadFile) {
+        try {
+            Path uploadPath = Paths.get(uploadDirectory).toAbsolutePath().normalize();
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            if (uploadFile.isEmpty() || uploadFile == null) {
+                throw new IOException("File is empty or null");
+            }
+
+            // Get file extension and handle null case
+            String originalFilename = uploadFile.getOriginalFilename();
+            if (originalFilename == null || originalFilename.isEmpty()) {
+                throw new IllegalArgumentException("File name is empty");
+            }
+
+            String fileExtension = StringUtils.getFilenameExtension(originalFilename);
+            System.out.println("File extension: " + fileExtension);
+
+
+            if (fileExtension == null || fileExtension.isEmpty()) {
+                throw new IllegalArgumentException("File has no extension");
+            }
+
+
+            fileExtension = fileExtension.toLowerCase();
+
+
+            try {
+                FileType fileType = FileType.valueOf(fileExtension);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("File extension '" + fileExtension + "' is not allowed. Allowed extensions: " +
+                        Arrays.toString(FileType.values()));
+            }
+
+            File saveFile = new File();
+            saveFile.setFileType(FileType.valueOf(fileExtension));
+
+            String newFileName = UUID.randomUUID().toString() + "." + fileExtension;
+            Path filePath = uploadPath.resolve(newFileName);
+            uploadFile.transferTo(filePath);
+
+            saveFile.setFileName(newFileName);
+            saveFile.setFilePath(filePath.toString());
+            saveFile.setDescription(newFile.getDescription());
+
+           User user = userService.getConnectedUser();
+            
+            saveFile.setUser(user);
+            return fileRepository.save(saveFile);
+
+        } catch (IllegalArgumentException e) {
+
+            throw new IllegalArgumentException(e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException("File upload failed: " + e.getMessage(), e);
         }
-        MultipartFile file = newFIle.getFile();
-        if (file.isEmpty() || file==null) {
-            throw new IOException("File is empty or null");
-        }
-        String fileExtention = StringUtils.getFilenameExtension(file.getOriginalFilename());
-        File saveFile = new File();
-        saveFile.setFileType(FileType.valueOf(fileExtention));
-        String newFileName = UUID.randomUUID().toString()+"."+fileExtention;
-        Path filePath = uploadPath.resolve(newFileName);
-        file.transferTo(filePath);
-
-
-        saveFile.setFileName(newFileName);
-        saveFile.setFilePath(filePath.toString());
-        saveFile.setDescription(newFIle.getDescription());
-
-        Optional<User> user = userRepository.findById(newFIle.getUserId());
-        if(!user.isPresent()) {
-            throw new IllegalArgumentException("User not exists");
-        }
-        saveFile.setUser(user.get());
-        return fileRepository.save(saveFile);
-
-
-
-    } catch (IllegalArgumentException e){
-        throw  new IllegalArgumentException("File extention is not allowed");
-    }
-    catch (Exception e) {
-        throw new RuntimeException(e);
-    }
-
     }
 
 
     public List<FileResponseDto> getAllFiles(){
        return fileMapper.toListFileResponseDto(fileRepository.findAll());
+    }
+
+    public File getPathFile(String fileName){
+        File f =  fileRepository.findByFileName(fileName);
+        if(f != null)
+            return f;
+        return null;
     }
 
 }
