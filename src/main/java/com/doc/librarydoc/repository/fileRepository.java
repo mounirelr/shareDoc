@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface fileRepository  extends JpaRepository<File, Long> {
-    File findByFileName(String fileName);
+    File findByFileSaveName(String fileSaveName);
 }

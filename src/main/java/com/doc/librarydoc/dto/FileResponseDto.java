@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 public class FileResponseDto {
     private Long id;
     private String fileName;
+    private String fileSaveName;
     private String description;
     private FileType fileType;
     private String filePath;

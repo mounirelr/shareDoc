@@ -17,6 +17,7 @@ public class File {
     @Column(name = "id", nullable = false)
     private Long id;
     private String fileName;
+    private String fileSaveName;
     private String description;
     private FileType fileType;
     private String filePath;

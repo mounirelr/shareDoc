@@ -55,7 +55,7 @@ public class fileService implements IFilesService {
                 throw new IOException("File is empty or null");
             }
 
-            // Get file extension and handle null case
+
             String originalFilename = uploadFile.getOriginalFilename();
             if (originalFilename == null || originalFilename.isEmpty()) {
                 throw new IllegalArgumentException("File name is empty");
@@ -86,8 +86,8 @@ public class fileService implements IFilesService {
             String newFileName = UUID.randomUUID().toString() + "." + fileExtension;
             Path filePath = uploadPath.resolve(newFileName);
             uploadFile.transferTo(filePath);
-
-            saveFile.setFileName(newFileName);
+            saveFile.setFileName(newFile.getFileName());
+            saveFile.setFileSaveName(newFileName);
             saveFile.setFilePath(filePath.toString());
             saveFile.setDescription(newFile.getDescription());
 
@@ -110,7 +110,7 @@ public class fileService implements IFilesService {
     }
 
     public File getPathFile(String fileName){
-        File f =  fileRepository.findByFileName(fileName);
+        File f =  fileRepository.findByFileSaveName(fileName);
         if(f != null)
             return f;
         return null;
