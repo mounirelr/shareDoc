@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-23T20:31:18+0100",
+    date = "2025-10-25T22:15:47+0100",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 23.0.2 (Oracle Corporation)"
 )
 @Component
@@ -20,15 +20,15 @@ public class UserMapperImpl implements UserMapper {
             return null;
         }
 
-        User user = new User();
+        User.UserBuilder user = User.builder();
 
-        user.setFirstName( registerUserDto.getFirstName() );
-        user.setLastName( registerUserDto.getLastName() );
-        user.setEmail( registerUserDto.getEmail() );
-        user.setPassword( registerUserDto.getPassword() );
-        user.setRole( registerUserDto.getRole() );
+        user.firstName( registerUserDto.getFirstName() );
+        user.lastName( registerUserDto.getLastName() );
+        user.email( registerUserDto.getEmail() );
+        user.password( registerUserDto.getPassword() );
+        user.role( registerUserDto.getRole() );
 
-        return user;
+        return user.build();
     }
 
     @Override

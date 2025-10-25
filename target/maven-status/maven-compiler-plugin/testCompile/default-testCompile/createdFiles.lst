@@ -1,1 +1,5 @@
+com/doc/librarydoc/service/Impl/fileServiceTest.class
+com/doc/librarydoc/service/Impl/fileServiceTest$addFileTests.class
 com/doc/librarydoc/LibraryDocApplicationTests.class
+com/doc/librarydoc/service/Impl/fileServiceTest$getFileListTests.class
+com/doc/librarydoc/service/Impl/fileServiceTest$getFileTests.class

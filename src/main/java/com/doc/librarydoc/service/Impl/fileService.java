@@ -51,7 +51,7 @@ public class fileService implements IFilesService {
                 Files.createDirectories(uploadPath);
             }
 
-            if (uploadFile.isEmpty() || uploadFile == null) {
+            if ( uploadFile == null || uploadFile.isEmpty()) {
                 throw new IOException("File is empty or null");
             }
 
@@ -85,7 +85,7 @@ public class fileService implements IFilesService {
 
             String newFileName = UUID.randomUUID().toString() + "." + fileExtension;
             Path filePath = uploadPath.resolve(newFileName);
-            uploadFile.transferTo(filePath);
+             uploadFile.transferTo(filePath);
             saveFile.setFileName(newFile.getFileName());
             saveFile.setFileSaveName(newFileName);
             saveFile.setFilePath(filePath.toString());

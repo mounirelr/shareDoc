@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">libraryDoc</a> &gt; <a href="index.source.html" class="el_package">com.doc.librarydoc.security</a> &gt; <span class="el_source">JwtService.java</span></div><h1>JwtService.java</h1><pre class="source lang-java linenums">package com.doc.librarydoc.security;
+
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import java.util.Date;
+@Service
+<span class="fc" id="L12">public class JwtService {</span>
+   @Value(&quot;${libraryDoc.secretKey}&quot;)
+    private  String secretKey;
+    @Value(&quot;${libraryDoc.jwtExpirationInMs}&quot;)
+    private  long jwtExpirationInMs;
+
+    public String generateToken(UserDetails userDetails) {
+<span class="nc" id="L19">        Date now = new Date();</span>
+<span class="nc" id="L20">        Date expiryDate = new Date(now.getTime() + jwtExpirationInMs);</span>
+<span class="nc" id="L21">        String role = userDetails.getAuthorities().stream()</span>
+<span class="nc" id="L22">                .findFirst().map(Object::toString).orElse(&quot;ROLE_USER&quot;);</span>
+<span class="nc" id="L23">        return Jwts.builder().setSubject(userDetails.getUsername())</span>
+<span class="nc" id="L24">                .claim(&quot;role&quot;, role)</span>
+<span class="nc" id="L25">                .setIssuedAt(now)</span>
+<span class="nc" id="L26">                .setExpiration(expiryDate)</span>
+<span class="nc" id="L27">                .signWith(SignatureAlgorithm.HS512, secretKey).compact();</span>
+    }
+
+    public boolean validateToken(String token){
+        try{
+<span class="nc" id="L32">            Jwts.parserBuilder().setSigningKey(secretKey).build().parseClaimsJws(token);</span>
+<span class="nc" id="L33">            return true;</span>
+<span class="nc" id="L34">        } catch (JwtException e) {</span>
+<span class="nc" id="L35">           return  false;</span>
+        }
+    }
+
+    public String getUsernameFromToken(String token){
+<span class="nc" id="L40">        return Jwts.parserBuilder().setSigningKey(secretKey).build().parseClaimsJws(token).getBody().getSubject();</span>
+    }
+
+    public String getRoleFromToken(String token){
+<span class="nc" id="L44">        return Jwts.parserBuilder().build().parseClaimsJws(token).getBody().get(&quot;role&quot;,String.class);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

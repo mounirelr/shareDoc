@@ -13,12 +13,14 @@ com/doc/librarydoc/mapper/FileMapperImpl.class
 com/doc/librarydoc/dto/FileDto.class
 com/doc/librarydoc/dto/RegisterUserDto.class
 com/doc/librarydoc/repository/fileRepository.class
+com/doc/librarydoc/dto/FileDto$FileDtoBuilder.class
 com/doc/librarydoc/LibraryDocApplication.class
 com/doc/librarydoc/security/JwtRequestFilter.class
 com/doc/librarydoc/mapper/UserMapper.class
 com/doc/librarydoc/service/IFilesService.class
 com/doc/librarydoc/entities/FileType.class
 com/doc/librarydoc/service/IUserService.class
+com/doc/librarydoc/entities/User$UserBuilder.class
 com/doc/librarydoc/dto/FileResponseDto.class
 com/doc/librarydoc/mapper/UserMapperImpl.class
 com/doc/librarydoc/service/Impl/fileService.class
